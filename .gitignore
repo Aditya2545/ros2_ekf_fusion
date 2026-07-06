@@ -1,0 +1,6 @@
+build/
+install/
+log/
+trajectory.csv
+__pycache__/
+*.pyc

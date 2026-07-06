@@ -1,0 +1,21 @@
+ekf_fusion_node:
+  ros__parameters:
+    odom_frame: "odom"
+    base_frame: "base_link"
+    # Leave false when another node (e.g. the robot driver or AMCL setup)
+    # already broadcasts odom -> base_link, to avoid TF conflicts.
+    publish_tf: false
+    use_imu_orientation: true
+
+    # Measurement variances
+    r_odom_v: 0.0004        # (0.02 m/s)^2
+    r_odom_omega: 0.0225    # (0.15 rad/s)^2 — encoders distrusted for yaw rate
+    r_imu_yaw: 0.0025       # (0.05 rad)^2
+    r_imu_omega: 0.0001     # (0.01 rad/s)^2
+
+    # Process noise (per second)
+    q_x: 0.0001
+    q_y: 0.0001
+    q_yaw: 0.0001
+    q_v: 0.5
+    q_omega: 0.5

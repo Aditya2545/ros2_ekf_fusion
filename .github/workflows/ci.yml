@@ -1,0 +1,37 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    container: ros:humble
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/ros2_ekf_fusion
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update || true
+          rosdep install --from-paths src --ignore-src -y
+
+      - name: Build
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --packages-select ros2_ekf_fusion --event-handlers console_direct+
+
+      - name: Test
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon test --packages-select ros2_ekf_fusion --event-handlers console_direct+
+          colcon test-result --verbose
+
+      - name: Offline evaluation
+        shell: bash
+        run: |
+          source install/setup.bash
+          ros2 run ros2_ekf_fusion offline_eval
